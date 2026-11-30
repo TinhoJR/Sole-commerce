@@ -2,9 +2,12 @@
 from django.shortcuts import render 
 from django.views.generic import View
 from django.http import HttpResponse,JsonResponse
-import json
+import json,uuid
 from . models import Order,OrderItem,Product,OrderStatus
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.shortcuts import get_object_or_404,redirect
+import random
+from core . payment_integration . paystack import initialize_payment,verify_payment,to_kobo
 
 
 
@@ -25,9 +28,7 @@ class OrderView(LoginRequiredMixin,View):
             email=email,
             phone_number=phone_number)
 
-        OrderStatus.objects.create(order=order,status="created")
-
-        
+        OrderStatus.objects.create(order=order,status="created")  
         
         for cartitem in cart:
             
@@ -46,9 +47,7 @@ class OrderView(LoginRequiredMixin,View):
                 price=product_price
             )
 
-
         print(order.order_items.count())    
-            
         return order
 
 
@@ -76,7 +75,8 @@ class PaymentView(LoginRequiredMixin,View):
     def get(self,request,*args,**kwargs):
 
         order_id = kwargs["order_id"]
-        order = Order.objects.get(order_id=order_id)
+        # order = Order.objects.get(order_id=order_id)
+        order = get_object_or_404(Order,order_id=order_id,user=request.user)
 
         context = {
             "order":order
@@ -87,9 +87,74 @@ class PaymentView(LoginRequiredMixin,View):
     def post(self,request,*args,**kwargs):
 
         order_id = kwargs["order_id"]
-        order = Order.objects.get(order_id=order_id)
+        # order = Order.objects.get(order_id=order_id,user=request.user)
+        # GET ORDER OBJECT THAT ALSO BELONGS TO THE USER
+        order = get_object_or_404(Order,order_id=order_id,user=request.user)
 
+        latest = order.latest_status
+        # CHECK IF ORDER IS EMPTY OR ALREADY PAID
+        if latest is None:
+            return redirect("product-list")
+
+        if latest.status == "paid":
+            return redirect("product-list")
+
+        if order.total <= 0:
+            return HttpResponse("This order has no items.", status=400)
+
+        # GENERATE REFERENCE FOR PAYSTACK
+
+        reference = f"ORD-{uuid.uuid4().hex[:12]}"
+
+        order.payment_reference = reference
+        order.save()
+
+        try:
+            payment_url = initialize_payment(order.email,order.total,reference)
+            return redirect(payment_url)
+        except Exception as e:
+            print(f"Paystack Error: {e}") 
+            return HttpResponse("Could not start payment. Please try again.", status=502)  
+
+        # OrderStatus.objects.create(order=order,status="paid")
+
+        # return HttpResponse("ORDER PAID")
+
+
+class PaymentVerifyView(LoginRequiredMixin,View):
+
+    def get(self,request,*args,**kwargs):
+
+        reference = request.GET.get("reference") 
+        # NO REFERENCE IN THE ADDRESS
+        if not reference:
+            return HttpResponse("No payment reference found.", status=400)
+
+        order = get_object_or_404(Order,payment_reference=reference,user=request.user)
+
+        # ALREADY PAID
+        latest = order.latest_status
+        if latest is not None and latest.status == "paid":
+            return HttpResponse("ORDER ALREADY PAID")
+
+        # CONFIRM PAYMENT
+        try:
+            payment_success = verify_payment(reference)
+
+        except Exception as e:
+            print(f"Paystack Error: {e}") 
+            return HttpResponse("VERIFICATION FAILED")
+
+        # CHECK CONFIRMATION
+        if payment_success.get("status") != "success":
+            return HttpResponse("Payment was not successful.")
+
+        if payment_success.get("amount") != to_kobo(order.total):
+            return HttpResponse("Payment amount does not match the order.")
+
+        # MARK ORDER AS PAID
         OrderStatus.objects.create(order=order,status="paid")
 
         return HttpResponse("ORDER PAID")
+               
         
