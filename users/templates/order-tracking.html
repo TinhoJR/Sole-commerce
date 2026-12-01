@@ -1,0 +1,193 @@
+{% extends 'dashboard_base.html' %}
+
+{% block content %}
+
+<main class="main-content">
+<section class="tracking-page">
+
+    <div class="tracking-header">
+        <div>
+            <p class="tracking-breadcrumb">MY ACCOUNT / MY ORDERS / TRACKING</p>
+            <h1>Track your order</h1>
+            <p class="tracking-subtitle">
+                Stay updated on your order's journey.
+            </p>
+        </div>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div class="tracking-summary">
+
+        <div class="summary-top">
+            <div>
+                <span class="summary-label">ORDER NUMBER</span>
+                <h3>{{order.order_id}}</h3>
+            </div>
+
+            <span class="tracking-status">In Transit</span>
+        </div>
+
+        <div class="summary-bottom">
+            <div>
+                <span class="summary-label">ORDER DATE</span>
+                <p>{{order.date}}</p>
+            </div>
+
+            <div>
+                <span class="summary-label">TOTAL AMOUNT</span>
+                <p>{{order.total}}</p>
+            </div>
+
+            <div>
+                <span class="summary-label">ITEMS</span>
+                <p>{{order.order_items.all.count}}</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TRACKING CONTENT -->
+    <div class="tracking-content">
+
+        <div class="tracking-main">
+
+            <div class="tracking-section-heading">
+                <h2>Delivery progress</h2>
+                <p>Follow your order as it makes its way to you.</p>
+            </div>
+
+            <div class="tracking-timeline">
+
+                <div class="timeline-item completed">
+                    <div class="timeline-indicator">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div class="timeline-details">
+                        <h3>Order placed</h3>
+                        <p>Your order has been successfully placed.</p>
+                        <span>November 28, 2026 · 10:30 AM</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item completed">
+                    <div class="timeline-indicator">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div class="timeline-details">
+                        <h3>Payment confirmed</h3>
+                        <p>Your payment has been received.</p>
+                        <span>November 28, 2026 · 10:35 AM</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item completed">
+                    <div class="timeline-indicator">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+
+                    <div class="timeline-details">
+                        <h3>Processing</h3>
+                        <p>Your order is being prepared for shipment.</p>
+                        <span>November 29, 2026 · 9:00 AM</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item active">
+                    <div class="timeline-indicator">
+                        <i class="fa-solid fa-truck"></i>
+                    </div>
+
+                    <div class="timeline-details">
+                        <div class="timeline-title">
+                            <h3>In transit</h3>
+                            <span class="current-label">CURRENT STATUS</span>
+                        </div>
+                        <p>Your order is on its way to your destination.</p>
+                        <span>November 30, 2026 · 8:00 AM</span>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-indicator">
+                        <i class="fa-solid fa-box"></i>
+                    </div>
+
+                    <div class="timeline-details">
+                        <h3>Out for delivery</h3>
+                        <p>Your order will soon be delivered to you.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-indicator">
+                        <i class="fa-solid fa-house"></i>
+                    </div>
+
+                    <div class="timeline-details">
+                        <h3>Delivered</h3>
+                        <p>Your order has been delivered successfully.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- DELIVERY INFORMATION -->
+        <aside class="tracking-sidebar">
+
+            <div class="delivery-card">
+
+                <h2>Delivery information</h2>
+
+                <div class="delivery-info">
+                    <div class="delivery-icon">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+
+                    <div>
+                        <span>DELIVERY ADDRESS</span>
+                        <p>Customer's delivery address goes here.</p>
+                    </div>
+                </div>
+
+                <div class="delivery-info">
+                    <div class="delivery-icon">
+                        <i class="fa-regular fa-calendar"></i>
+                    </div>
+
+                    <div>
+                        <span>ESTIMATED DELIVERY</span>
+                        <p>December 2, 2026</p>
+                    </div>
+                </div>
+
+                <div class="delivery-info">
+                    <div class="delivery-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+
+                    <div>
+                        <span>DELIVERY METHOD</span>
+                        <p>Standard delivery</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="#" class="back-orders">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to my orders
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
+
+</main>
+
+{% endblock %}

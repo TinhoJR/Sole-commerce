@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<section class="success-page">
+
+    <div class="success-card">
+
+        <!-- SUCCESS ICON -->
+        <div class="success-icon">
+            <i class="fa-solid fa-check"></i>
+        </div>
+
+        <div class="success-heading">
+            <span>PAYMENT CONFIRMED</span>
+            <h1>{{title}}</h1>
+            <p>
+                {{sub_title}}
+            </p>
+        </div>
+
+        <!-- ORDER DETAILS -->
+        <div class="success-order-details">
+
+            <div class="success-detail">
+                <span>ORDER NUMBER</span>
+                <h3>{{order.order_id}}</h3>
+            </div>
+
+            <div class="success-detail">
+                <span>TOTAL PAID</span>
+                <h3>{{order.total}}</h3>
+            </div>
+
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="success-actions">
+
+            <a href="{% url 'track-order' order.order_id %}" class="track-order-btn">
+                Track your order
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a href="{% url 'product-list' %}" class="continue-shopping">
+                Continue shopping
+            </a>
+
+        </div>
+
+        <div class="success-footer">
+            <i class="fa-regular fa-envelope"></i>
+            <p>
+                Your order confirmation details will be available
+                in your account.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

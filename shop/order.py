@@ -123,6 +123,8 @@ class PaymentView(LoginRequiredMixin,View):
 
 class PaymentVerifyView(LoginRequiredMixin,View):
 
+    template_name = "payment-success.html"
+
     def get(self,request,*args,**kwargs):
 
         reference = request.GET.get("reference") 
@@ -132,10 +134,16 @@ class PaymentVerifyView(LoginRequiredMixin,View):
 
         order = get_object_or_404(Order,payment_reference=reference,user=request.user)
 
+        paid_context = {
+                    "order": order,
+                    "title": "ORDER ALREADY PAID..",
+                    "sub_title": """CONTINUE SHOPPING TO STAY UPDATED""",
+        }
+
         # ALREADY PAID
         latest = order.latest_status
         if latest is not None and latest.status == "paid":
-            return HttpResponse("ORDER ALREADY PAID")
+            return render(request,self.template_name,paid_context)
 
         # CONFIRM PAYMENT
         try:
@@ -153,8 +161,28 @@ class PaymentVerifyView(LoginRequiredMixin,View):
             return HttpResponse("Payment amount does not match the order.")
 
         # MARK ORDER AS PAID
-        OrderStatus.objects.create(order=order,status="paid")
+        OrderStatus.objects.create(order=order,status="paid") 
 
-        return HttpResponse("ORDER PAID")
+        context = {
+            "order": order,
+            "title": "Order placed successfully!",
+            "sub_title": """Thank you for shopping with us. Your order has been
+                            received and is being prepared.""",
+        }
+
+        return render(request,self.template_name,context)
                
-        
+
+
+class OrderTrackingView(LoginRequiredMixin,View):
+
+    template_name = "order-tracking.html"
+
+    def get(self,request,*args,**kwargs):
+
+        order_id = kwargs["order_id"]
+        order = get_object_or_404(Order,order_id=order_id,user=request.user)
+
+
+        context = {"order":order}
+        return render(request,self.template_name,context)

@@ -16,4 +16,5 @@ urlpatterns = [
     path("payment/verify/",order.PaymentVerifyView.as_view(),name="payment-verify"),
     
     
+    
 ]

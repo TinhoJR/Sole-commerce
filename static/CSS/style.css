@@ -1920,3 +1920,192 @@ h2 {
 
 
 /*  */
+
+
+/*  */
+
+
+
+.success-page {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    background: #fafafa;
+}
+
+.success-card {
+    width: 100%;
+    max-width: 550px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 45px 40px;
+    text-align: center;
+}
+
+/* SUCCESS ICON */
+
+.success-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #e5f5ec;
+    color: #22965d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin: 0 auto 25px;
+}
+
+/* HEADING */
+
+.success-heading span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #279b69;
+    font-weight: 700;
+}
+
+.success-heading h1 {
+    font-size: 25px;
+    margin: 12px 0;
+    color: #222;
+}
+
+.success-heading p {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.8;
+    max-width: 390px;
+    margin: 0 auto;
+}
+
+/* ORDER DETAILS */
+
+.success-order-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #f8f8f8;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    margin: 30px 0;
+    padding: 20px 10px;
+}
+
+.success-detail:first-child {
+    border-right: 1px solid #ddd;
+}
+
+.success-detail span {
+    font-size: 10px;
+    color: #999;
+    letter-spacing: .7px;
+}
+
+.success-detail h3 {
+    font-size: 17px;
+    margin-top: 9px;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+/* ACTIONS */
+
+.success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.track-order-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #222;
+    color: #fff;
+    text-decoration: none;
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.track-order-btn:hover {
+    background: #444;
+}
+
+.continue-shopping {
+    text-decoration: none;
+    color: #555;
+    font-size: 13px;
+    font-weight: 550;
+    padding: 8px;
+}
+
+.continue-shopping:hover {
+    color: #111;
+}
+
+/* FOOTER */
+
+.success-footer {
+    border-top: 1px solid #eee;
+    margin-top: 30px;
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #999;
+}
+
+.success-footer i {
+    font-size: 13px;
+}
+
+.success-footer p {
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    .success-page {
+        padding: 30px 15px;
+        min-height: 70vh;
+    }
+
+    .success-card {
+        padding: 35px 20px;
+    }
+
+    .success-heading h1 {
+        font-size: 21px;
+    }
+
+    .success-heading p {
+        font-size: 12px;
+    }
+
+    .success-order-details {
+        padding: 18px 5px;
+    }
+
+    .success-detail h3 {
+        font-size: 14px;
+    }
+
+    .success-detail span {
+        font-size: 9px;
+    }
+}
+
+
+
+/*  */
